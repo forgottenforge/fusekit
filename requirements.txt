@@ -1,0 +1,7 @@
+numpy>=1.22
+scipy>=1.9
+matplotlib>=3.6
+pandas>=1.5
+Pillow>=9.0
+sigma-c-framework>=6.0.0,<7
+streamlit>=1.30

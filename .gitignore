@@ -1,0 +1,45 @@
+# Python build artefacts
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editor / IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets / credentials
+.env
+.env.*
+*.pem
+*.key
+.pypirc
+
+# Windows null-device artefact
+nul
+/nul
+
+# Generated example outputs (keep only sources in fusepoint/assets/)
+*.png
+*.jpg
+!fusepoint/assets/*.png
+!fusepoint/assets/*.jpg
+# the two README figures
+!example_server_load.png
+!example_server_load_sheet.png
+
+# Separate, unrelated project living in this checkout
+paper_qaoa/
+
+# demo exports
+example_*.json
