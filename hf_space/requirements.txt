@@ -1,1 +1,1 @@
-fusepoint[ui]==2.0.0
+fusepoint[ui]==2.0.1

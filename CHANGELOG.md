@@ -4,6 +4,34 @@ All notable changes to FUSE (`fusepoint`) are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.0.1] - 2026-10-02
+
+Kernel floor raised to `sigma-c-framework>=6.0.1,<7`. No API change.
+
+### Changed
+
+- Readings follow the 6.0.1 kernel, which counts a peak by **topographic
+  prominence** (height above the higher flanking saddle) instead of a bare
+  height threshold. On noisy curves the kernel now reports fewer spurious
+  peaks. In the bundled web demos, server-load `error_rate` moves from
+  `NOT_RESOLVABLE` to `OK`, learning-rate `gradient_norm` and the reaction
+  rate move from regime II to regime I, and cell survival drops from 9 to 2
+  peaks. Scores and grades of the demos are unchanged.
+- Cards and sheets show the kernel's new regime-I shape note when a single
+  peak does not match a one-mode template: `OK` means one resolved peak under
+  the convention, not one physical mode.
+- The 6.0.1 kernel rejects a non-positive dial on every entry path. FUSE
+  already shifted such dials before the kernel call, so FUSE input handling is
+  unchanged.
+
+### Fixed
+
+- `test_adaptive_default_smoothing_scales_with_n` asserted on the kernel's
+  peak count, which pinned the old height-threshold behaviour. It now counts
+  the noise wiggles on FUSE's own chi curve, which is what the adaptive
+  smoothing controls.
+- README example images regenerated with the 6.0.1 kernel.
+
 ## [2.0.0] - 2026-09-24
 
 FUSE becomes the graphical layer over the **sigma_c v6** disciplined-reader

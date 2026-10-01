@@ -20,7 +20,7 @@ from fusepoint.kernel import KernelReading
 from fusepoint.parsers import detect_x_column, parse_json
 from fusepoint.result import FuseResult, StabilityResult
 
-__version__ = "2.0.0"
+__version__ = "2.0.1"
 __paper_url__ = f"https://doi.org/{__paper_doi__}"
 __all__ = [
     "analyze",

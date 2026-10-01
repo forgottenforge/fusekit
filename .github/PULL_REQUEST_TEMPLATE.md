@@ -21,5 +21,5 @@ What does this change, in one or two sentences?
 
 ## Kernel contract
 
-Compatible with `sigma-c-framework` `>=6.0.0,<7`. If this PR reads a kernel field that
+Compatible with `sigma-c-framework` `>=6.0.1,<7`. If this PR reads a kernel field that
 FUSE did not surface before, name it and the `THEOREM_MAP.md` entry it rests on.

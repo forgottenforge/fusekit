@@ -31,7 +31,7 @@ Everything else is presentation: `card.py` (card, sheet, tables),
 4. **Layouts are fixed.** Cards never use `bbox_inches="tight"`; long text
    wraps or truncates. Run `examples/demo.py` and look at the PNGs before you
    open a pull request.
-5. **Keep the dependency pin.** `sigma-c-framework>=6.0.0,<7`. A kernel major
+5. **Keep the dependency pin.** `sigma-c-framework>=6.0.1,<7`. A kernel major
    bump is a FUSE major bump.
 6. **No attribution noise.** Commit messages and files carry no tool or
    assistant credits.

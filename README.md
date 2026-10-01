@@ -43,7 +43,7 @@ pip install fusepoint              # library + fuse command
 pip install "fusepoint[ui]"        # + Streamlit web UI (fuse-ui)
 ```
 
-Requires `sigma-c-framework>=6.0.0,<7` (installed automatically), numpy, scipy, pandas,
+Requires `sigma-c-framework>=6.0.1,<7` (installed automatically), numpy, scipy, pandas,
 matplotlib, Pillow.
 
 ## What a result carries

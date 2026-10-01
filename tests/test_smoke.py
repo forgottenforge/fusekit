@@ -67,7 +67,7 @@ def exp_decay():
 
 def test_version_and_paper():
     import sigma_c
-    assert fusepoint.__version__ == "2.0.0"
+    assert fusepoint.__version__ == "2.0.1"
     assert fusepoint.__kernel_version__ == sigma_c.__version__
     assert fusepoint.__paper_doi__ == sigma_c.__paper_doi__ == "10.5281/zenodo.22066713"
     assert fusepoint.__paper_url__.startswith("https://doi.org/")
@@ -404,10 +404,18 @@ def test_adaptive_default_smoothing_scales_with_n():
     r = analyze(x, y, n_boot=30, n_perm=40)
     assert r.settings["kernel_sigma_declared"] is None
     assert r.settings["kernel_sigma"] == 6.0                 # 0.6 * sqrt(100)
-    # 10k noisy points: the adaptive default reads far fewer noise bumps than a
-    # 0.6-sample kernel would; whether the verdict is OK is the kernel's call
+    # 10k noisy points: the adaptive default leaves far fewer noise wiggles in
+    # FUSE's own chi curve than a 0.6-sample kernel. Counted on the chi curve, not
+    # on the kernel's peak count: since sigma-c-framework 6.0.1 the kernel's
+    # topographic prominence already rejects most flank wiggles by itself.
     r06 = analyze(x, y, kernel_sigma=0.6, n_boot=30, n_perm=40)
-    assert r.peak_count < r06.peak_count / 3
+
+    def local_maxima(c):
+        c = np.asarray(c)
+        return int(((c[1:-1] > c[:-2]) & (c[1:-1] >= c[2:])).sum())
+
+    assert local_maxima(r.chi) < local_maxima(r06.chi) / 3
+    assert r.peak_count <= r06.peak_count
     r100 = analyze(np.linspace(0, 1, 100), np.linspace(0, 1, 100) ** 2, n_boot=30, n_perm=40)
     assert r100.settings["kernel_sigma"] == 0.6              # unchanged at 100 samples
     r_decl = analyze(x, y, kernel_sigma=1.0, n_boot=30, n_perm=40)

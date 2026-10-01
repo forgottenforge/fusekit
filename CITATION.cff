@@ -10,7 +10,7 @@ authors:
   - name: "Forgotten Forge"
     email: "nfo@forgottenforge.xyz"
     website: "https://www.forgottenforge.xyz"
-version: "2.0.0"
+version: "2.0.1"
 license: "AGPL-3.0-or-later OR LicenseRef-ForgottenForge-Commercial"
 url: "https://github.com/forgottenforge/fusepoint"
 repository-code: "https://github.com/forgottenforge/fusepoint"
